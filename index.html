@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-compass="a2e28e531b23">
+<html lang="zh-CN" data-compass="0592d866a2ad">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon180.png">
 <link rel="icon" href="./icon192.png">
@@ -724,14 +724,14 @@ function syncCount(form){
  form.querySelector('.countInputs').hidden=plain||ongoing
  done.max=ongoing?999999:target.value
  done.setCustomValidity(!plain&&done.validity.rangeOverflow?'已完成数量不能超过目标数量，请调整后再保存。':'')
- form.querySelector('.countHint').textContent=plain?'仅显示内容和标签。已有进度和关联会保留，切换回来即可查看。':ongoing?'保存后可关联 Routine 习惯，打卡在 Routine 中记录。':Number(target.value)===1?'目标为 1，直接勾选完成。':'用加减按钮记录进度。'
+ form.querySelector('.countHint').textContent=plain?'记录方向和标签，暂不量化进度。切换方式后仍保留已有进度和关联。':ongoing?'保存后可关联 Routine 习惯，打卡在 Routine 中记录。':Number(target.value)===1?'目标为 1，直接勾选完成。':'用加减按钮记录进度。'
 }
 function countFields(m){
  const t=m?.target??1
- return `<label>记录方式<select name="tracking" onchange="syncCount(this.form)">
- <option value="plain" ${m?.plain?'selected':''}>仅描述</option>
- <option value="target" ${!m?.plain&&t?'selected':''}>目标数量</option>
- <option value="ongoing" ${!m?.plain&&!t?'selected':''}>持续提升</option>
+ return `<label>推进方式<select name="tracking" onchange="syncCount(this.form)">
+ <option value="plain" ${m?.plain?'selected':''}>持续推进</option>
+ <option value="target" ${!m?.plain&&t?'selected':''}>量化达成</option>
+ <option value="ongoing" ${!m?.plain&&!t?'selected':''}>习惯养成</option>
  </select></label>
  <div class="countInputs"><div class="ratings"><label>目标数量<input name="target" type="number" inputmode="numeric" min="1" max="999999" step="1" required value="${t||Math.max(1,m?.count||0)}" oninput="syncCount(this.form)"></label>
  <label>已完成数量<input name="completed" type="number" inputmode="numeric" min="0" step="1" required value="${m?.count||0}" oninput="syncCount(this.form)"></label></div>
