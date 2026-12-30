@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-compass="ceaac7805285">
+<html lang="zh-CN" data-compass="a2e28e531b23">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon180.png">
 <link rel="icon" href="./icon192.png">
@@ -253,6 +253,10 @@ body{padding-top:env(safe-area-inset-top)}
  .countInputs[hidden],.countInputs label[hidden]{display:none}
 #goalError{color:#a32b20}
 #goalError:empty{display:none}
+
+.flow .visionLevel{background:#bbd9fa}
+.flow .principlesLevel{background:#afe1c4}
+.flow .visionLevel,.flow .goalLevel,.flow .principlesLevel{min-height:clamp(126px,16svh,168px)}
 </style>
 <header><div class="brand"><svg class="logo" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#3c422e"/><circle cx="22" cy="22" r="15" fill="none" stroke="#fbf6db" opacity=".6"/><path fill="#fceaca" d="M31 7 25 24 18 20Z"/><path fill="#d1e030" d="M13 37 25 24 18 20Z"/><circle cx="22" cy="22" r="2" fill="#3c422e"/></svg>Compass<i></i><small>2027POS</small></div></header>
 <div id="warning" style="position:relative;z-index:3"></div><main></main><button id="appInfo" onclick="showStatus()">准备离线缓存…</button><div role="status" id="noticeBar"></div><nav></nav><dialog><div id="box"></div></dialog>
@@ -284,21 +288,19 @@ function action(p){
  return '<div class="item"><button class="check" aria-label="完成下一步" onclick="finish('+p.i+')">'+icon(10)+'</button><button class="grow" style="justify-content:start" onclick="edit('+p.i+')"><span>'+esc(p.next)+'<small>'+p.group+' · '+esc(p.name)+(p.draft?' · 建议':'')+'</small></span></button></div>'
 }
 function home(){
- let hint=''
- try{
-  const last=Number(localStorage.getItem(key+'.exported'))
-  if(!localStorage.getItem(key))hint='已有 .pos 备份？点这里恢复，或前往 Vision 开始规划。'
-  else if(Date.now()-last>7*86400000)hint='建议导出备份，保留最近的修改。'
- }catch{}
- return (hint?'<button class="link" onclick="document.getElementById(\'backupOpen\').click()">'+hint+'</button>':'')+`<div class="flow">
- <button class="level okr" onclick="go(2)"><span class="jump">${icon(9)}</span><strong><em>OKR</em> 战略层</strong><span>确定目标与衡量成果</span><small>年度 / 季度</small></button>
+ return `<div class="flow">
+ <button class="level visionLevel" onclick="go(1)"><span class="jump">${icon(9)}</span><strong><em>Vision</em> 方向层</strong><span>明确年度重点，规划各领域的投入</span></button>
+ <div class="arrow" aria-hidden="true">↓</div>
+ <button class="level okr goalLevel" onclick="go(2)"><span class="jump">${icon(9)}</span><strong><em>Goals</em> 目标层</strong><span>设定年度目标，用关键结果衡量进展</span></button>
+ <div class="arrow" aria-hidden="true">↓</div>
+ <button class="level principlesLevel" onclick="go(4)"><span class="jump" aria-hidden="true">${icon(9)}</span><strong><em>Principles</em>决策层</strong><span>用个人行为原则指导选择与行动</span></button>
  <div class="arrow" aria-hidden="true">↓</div>
  <div class="branches">
- <button class="level gtd" onclick="go(3)"><span class="jump">${icon(9)}</span><strong><em>GTD</em> 执行层</strong><span>推进项目与任务</span><small>每周 / 每日</small></button>
- <div class="level habit"><strong><em>Habit</em> 系统层</strong><span>培养持续行为</span><small>每日 / 每周</small></div>
+ <button class="level gtd" onclick="go(3)"><span class="jump">${icon(9)}</span><strong><em>GTD</em> 执行层</strong><span>推进项目与任务</span></button>
+ <div class="level habit"><strong><em>Habit</em> 系统层</strong><span>培养持续行为</span></div>
  </div>
  <div class="arrow" aria-hidden="true">↓</div>
- <div class="level review"><strong><em>Review</em> 反馈层</strong><span>检查结果、优化执行、调整目标</span><small>每周 / 每月 / 每季度 / 年度</small></div>
+ <div class="level review"><strong><em>Review</em> 反馈层</strong><span>检查结果、优化执行、调整目标</span></div>
  <div class="cycle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 16-5l2 2m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-2m0 6v-6h6"/></svg>形成持续改进的闭环</div>
  </div>`
 }
@@ -314,7 +316,7 @@ function removeVision(){
 function strategy(){
  const vision=db.vision
   ? '<section class="card">'+title('年度战略定位',editAction('editVision()'))+'<p style="white-space:pre-line">'+esc(db.vision)+'</p></section>'
-  : '<button class="link" onclick="editVision()">＋ 添加年度战略定位</button>'
+  : ''
  return vision+'<div class="grid">'+db.areas.map(([a,b,c],i)=>
   '<section class="card areaCard">'+title(a,editAction('strategyEdit('+i+')'))+'<span class="chip" style="background:'+(b.trim()==='核心突破'?'var(--lime)':areaColors[i%areaColors.length])+'">'+esc(b)+'</span><p style="white-space:pre-line">'+esc(c)+'</p></section>'
  ).join('')+'</div>'
@@ -545,7 +547,7 @@ function goalList(){
    </div>
   </div></article>`
  }).join('')
- return '<div id="goalTabs" role="tablist" aria-label="年度目标分类">'+strip+'</div><section class="goalPanel" style="--c:'+g[4]+'" role="tabpanel" id="goalPanel" aria-labelledby="tab'+i+'"><div class="krSection">'+title('关键结果','<button class="link" onclick="newKR()">＋ 添加 KR</button>')+(rows||'<p class="empty">暂无关键结果，点击上方「添加 KR」开始。</p>')+'</div></section>'
+ return '<div id="goalTabs" role="tablist" aria-label="年度目标分类">'+strip+'</div><section class="goalPanel" style="--c:'+g[4]+'" role="tabpanel" id="goalPanel" aria-labelledby="tab'+i+'"><div class="krSection">'+title('关键结果')+(rows||'<p class="empty">暂无关键结果，点击上方「添加 KR」开始。</p>')+'</div></section>'
 }
 function tabs(values,selected,fn){return '<div class="tabs" role="group">'+['',...values].map((t,i)=>'<button aria-pressed="'+(t===selected)+'" class="'+(t===selected?'on':'')+'" onclick="'+fn+'('+i+')">'+esc(t||'全部')+'</button>').join('')+'</div>'}
 function choose(i){group=['',...groups][i];render()}
@@ -590,7 +592,7 @@ function go(i,id=''){page=i;group=status=tag=query='';related=id;render();scroll
 const sections=[
  {name:'Map',view:home},
  {name:'Vision',title:'年度战略',add:'添加领域',create:addArea,view:strategy},
- {name:'Goals',title:'年度目标',view:goalList},
+ {name:'Goals',title:'年度目标',add:'添加 KR',create:newKR,view:goalList},
  {name:'Projects',title:'项目清单',add:'添加项目',create:()=>edit(),view:projectList},
  {name:'Principles',title:'个人行为原则',add:'添加原则',create:()=>principle(),view:principles}
 ]
