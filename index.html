@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-compass="d4d141ca542f">
+<html lang="zh-CN" data-compass="0809650acf1e">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon180.png">
 <link rel="icon" href="./icon192.png">
@@ -997,6 +997,10 @@ header{position:relative}
 <button class="action" id="backupPick">选择备份文件</button>
 <input hidden type="file" id="backupFile">
 <button hidden class="action" id="backupUndo">查看恢复前的本机快照</button>
+<details hidden id="backupPaste"><summary style="padding:14px 0;cursor:pointer">改用粘贴备份文本</summary>
+<label>粘贴完整的 Compass 备份文本
+<textarea id="backupText" style="width:100%;font-size:16px" rows="3" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea></label>
+<button class="action" id="backupCheck">校验粘贴内容</button></details>
 <div id="backupPreview" hidden>
 <p class="summary" id="backupIncoming"></p>
 <p>恢复会替换本机此应用的数据，不会合并。建议先导出当前数据。</p>
@@ -1024,6 +1028,7 @@ header{position:relative}
   return n+' 条打卡 · '+photoIds(d).length+' 张照片 · '+d.extra.length+' 项自建内容（含历史）\n包含习惯、SOP、分类、提醒、笔记和打卡设置。'
  }
  function reset(){
+  if(!routine){el('Text').value='';el('Paste').open=false}
   incoming=null;el('Preview').hidden=true;el('File').value=''
  }
  open.onclick=()=>{
@@ -1115,6 +1120,14 @@ header{position:relative}
   say('已请求下载 '+a.download+'。请确认文件已保存。')
  })
  async function readBackup(file){
+  if(!routine){
+   requireValid(file.size>0,'文件为空，请先在「文件」中下载到本机。')
+   requireValid(file.size<=32*1024*1024,'文件超过 32 MB，请检查是否选错文件。')
+   const raw=(await file.text()).trim()
+   requireValid(!raw.startsWith('PK'),'这是压缩包，请先在「文件」中解压，再选择 .pos 文件。')
+   requireValid(/^\d{8}[0-9a-f]{64}/.test(raw),'未识别到 Compass 备份头（'+file.size+' 字节）。请核对文件，或粘贴完整备份文本。')
+   file=new Blob([raw])
+  }
   const header=await file.slice(0,72).text()
   requireValid(/^\d{8}[0-9a-f]{64}$/.test(header),'请选择完整的 .pos 备份。习惯清单和项目 ZIP 不能用于恢复。')
   let pos=72+Number(header.slice(0,8))
@@ -1139,13 +1152,24 @@ header{position:relative}
  }
  el('File').onchange=()=>task(async()=>{
   const file=el('File').files[0];if(!file)return
+  await preview(file)
+ })
+ if(!routine){
+  el('Paste').hidden=false
+  el('Text').oninput=()=>{incoming=null;el('Preview').hidden=true;say('')}
+  el('Check').onclick=()=>task(()=>preview(new Blob([el('Text').value])))
+ }
+ async function preview(file){
+  incoming=null;el('Preview').hidden=true
   say('正在校验文件…')
-  incoming=await readBackup(file)
+  const checked=await readBackup(file)
+  if(!routine){el('Text').value='';el('Paste').open=false}
+  incoming=checked
   incoming.previous=localStorage.getItem(key)
   el('Incoming').textContent='待恢复 · '+app+'\n'+new Date(incoming.created).toLocaleString('zh-CN')+'\n'+summary(incoming.data)
   el('Preview').hidden=false;say('校验通过，尚未修改本机数据。')
   el('Apply').scrollIntoView({block:'nearest'})
- })
+ }
  if(!routine)el('Undo').onclick=()=>task(async()=>{
   reset()
   const data=JSON.parse(localStorage.getItem(key+'.beforeRestore'))
