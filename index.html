@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-compass="0809650acf1e">
+<html lang="zh-CN" data-compass="ceaac7805285">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon180.png">
 <link rel="icon" href="./icon192.png">
@@ -305,10 +305,17 @@ function home(){
 const areaColors=['var(--lime)','#bbd9fa','#f9ca94','#afe1c4','#d8cbf5']
 const editAction=fn=>'<button class="editAction" onclick="'+fn+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"><path d="M4 16 17 3l4 4-13 13-5 1zM14 6l4 4"/></svg>编辑</button>'
 function editVision(){
- modal('年度战略定位',field('vision','年度战略定位',db.vision,'area'),x=>{db.vision=x.vision.trim()})
+ const remove=db.vision?deleteButton('年度战略定位','removeVision()'):''
+ modal(db.vision?'编辑年度战略定位':'添加年度战略定位',field('vision','年度战略定位',db.vision,'area')+remove,x=>{db.vision=x.vision.trim()})
+}
+function removeVision(){
+ confirmRemoval('年度战略定位',db.vision,'各领域、关键结果和项目都会保留。',next=>{next.vision=''})
 }
 function strategy(){
- return '<section class="card">'+title('年度战略定位',editAction('editVision()'))+'<p>'+esc(db.vision||'写下今年最重要的方向')+'</p></section><div class="grid">'+db.areas.map(([a,b,c],i)=>
+ const vision=db.vision
+  ? '<section class="card">'+title('年度战略定位',editAction('editVision()'))+'<p style="white-space:pre-line">'+esc(db.vision)+'</p></section>'
+  : '<button class="link" onclick="editVision()">＋ 添加年度战略定位</button>'
+ return vision+'<div class="grid">'+db.areas.map(([a,b,c],i)=>
   '<section class="card areaCard">'+title(a,editAction('strategyEdit('+i+')'))+'<span class="chip" style="background:'+(b.trim()==='核心突破'?'var(--lime)':areaColors[i%areaColors.length])+'">'+esc(b)+'</span><p style="white-space:pre-line">'+esc(c)+'</p></section>'
  ).join('')+'</div>'
 }
