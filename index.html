@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-compass="0592d866a2ad">
+<html lang="zh-CN" data-compass="3ab7bd96e47f">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon180.png">
 <link rel="icon" href="./icon192.png">
@@ -180,9 +180,14 @@ header{justify-content:center}
 .krTop{display:flex;align-items:center;justify-content:space-between;padding-left:27px;margin-bottom:6px}
 .krToggle[aria-expanded=true] .fold,.krToggle:hover .fold{background:var(--lime)}
 .krToggle[aria-expanded=true] .fold svg{transform:rotate(180deg)}
+.krNotes{padding:10px 0 4px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.krNotes button{width:100%;justify-content:space-between;font-size:14px;min-height:42px}
+.krNotes button span{color:var(--muted);font-size:13px}
+.krNotes p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;line-height:1.6}
+#krNoteText{min-height:160px;font-size:16px;resize:vertical}
 .krBody{margin:0 16px;border-top:1px solid var(--line);padding:14px 0 10px}
 .krFooter{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin-top:10px}
-.krTools{display:flex;gap:6px;margin-left:auto}
+.krTools{display:flex;gap:6px;margin-left:auto;justify-content:flex-end;flex-wrap:wrap}
 .krTools button,.assoc .link{font-size:13px;min-height:36px;gap:5px;text-decoration:none}
 .krTools button{border:1px solid var(--line);padding:0 11px;border-radius:18px}
 .krFooter svg{width:16px;height:16px}
@@ -216,7 +221,8 @@ header{justify-content:center}
 .krSection .title{margin:0}
 .kr .fold,.card .fold{width:34px;height:34px}
 #cards .card>summary{padding:16px}
-.projectBody{margin-inline:16px}
+.projectBody{margin-inline:16px;padding-bottom:10px}
+.projectBody .projectActions{justify-content:flex-end;margin-top:10px}
 .projectBody .check{min-width:36px}
 .tabs,#goalTabs{gap:8px;margin:14px 0 18px}
 .tabs button,#goalTabs button{min-height:40px}
@@ -257,6 +263,54 @@ body{padding-top:env(safe-area-inset-top)}
 .flow .visionLevel{background:#bbd9fa}
 .flow .principlesLevel{background:#afe1c4}
 .flow .visionLevel,.flow .goalLevel,.flow .principlesLevel{min-height:clamp(126px,16svh,168px)}
+
+dialog:has(.linkTabs){padding:18px;overflow-wrap:anywhere}
+.linkGoal{font-size:15px;margin:8px 0 16px;line-height:1.5}
+.linkTabs{display:flex;gap:6px;padding:4px;border-radius:26px;background:#ede9dc;margin-bottom:12px}
+.linkTabs button{flex:1;gap:7px;border-radius:22px;font-size:14px}
+.linkTabs button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.linkTabs b{min-width:23px;padding:2px 6px;background:var(--cream);color:var(--ink);border-radius:20px;font-size:12px}
+.linkTabs [aria-pressed=true] b{background:var(--lime)}
+.linkPanel[hidden],.linkPanel [hidden]{display:none!important}
+.linkPanel{max-height:42dvh;overflow:auto;overscroll-behavior:contain;scroll-padding:8px}
+.linkPanel h3{font-size:14px;margin:12px 0 4px}
+.linkPanel label:has(input[type=checkbox]){display:flex;align-items:center;gap:9px;flex:1;min-height:48px;cursor:pointer;margin:0;padding:9px;font-size:14px}
+.linkPanel input[type=checkbox]{margin:0;width:18px;height:18px;flex:none}
+.linkPanel label small{margin-left:auto;font-size:12px;flex:none}
+.linkPanel .habitRow,.assocProjects label,#routineRows label{border-bottom:1px solid var(--line)}
+.linkPanel .habitRow:has(:checked),.assocProjects label:has(:checked),#routineRows label:has(:checked){background:#eef2cc;border-radius:10px;border-color:transparent}
+.linkPanel .habitRow button{flex:none;font-size:13px;padding:0 8px}
+#findProject{margin:0 0 8px;border-color:var(--line);border-radius:16px}
+#addHabit summary{font-size:14px;border:1px dashed var(--muted);border-radius:14px;text-align:center;list-style:none}
+#addHabit summary::-webkit-details-marker{display:none}
+.linkHelp{margin:12px 0 0;font-size:12px;color:var(--muted)}
+#box:has(.linkTabs) .formActions{padding-bottom:2px;z-index:1}
+
+dialog:has(.krModes){padding:16px 18px 8px;scroll-padding-bottom:80px}
+#box:has(.krModes) .title{margin:0}
+#box:has(.krModes) .title h2{font-size:20px}
+form:has(.krModes)>label,form:has(.krModes) .ratings label,.krModes legend{font-weight:600;font-size:14px;margin:10px 0}
+form:has(.krModes) :is(select,textarea,input:not([type=radio],[type=checkbox])){font-weight:400;background:#fffdf8;border-color:var(--line);padding:9px 11px;min-height:44px}
+form:has(.krModes) textarea[name=k]{min-height:78px;line-height:1.5;resize:vertical}
+.krModes{padding:0;margin:0;border:0;min-width:0}
+.krModes legend{padding:0;margin:0 0 6px}
+.krModes>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#ede9dc;padding:4px;border-radius:16px;gap:3px}
+.krModes label{position:relative;margin:0;cursor:pointer}
+.krModes input{position:absolute;inset:0;opacity:0;margin:0;height:100%;cursor:pointer}
+.krModes span{display:grid;place-items:center;min-height:42px;font-size:clamp(12px,3.5vw,14px);font-weight:600;border:1px solid transparent;border-radius:13px}
+.krModes input:checked+span{background:var(--lime);border-color:var(--ink);box-shadow:1px 2px var(--ink)}
+.krModes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.krPreview{display:flex;gap:12px;align-items:center;font:600 13px system-ui}
+.krPreview progress{flex:1;width:0;height:10px;accent-color:var(--ink)}
+.krModes~.countHint{margin:8px 0;color:var(--muted);font-size:13px}
+.krExtras{border-block:1px solid var(--line);margin:14px 0 0;padding:0}
+.krExtras summary{font-size:14px;font-weight:600;padding:13px 0}
+.krExtras summary small{display:block;overflow-wrap:anywhere;font-weight:400;margin:3px 0 0 16px}
+.krExtras summary small:empty{display:none}
+.krExtras .krChoices{margin:0;padding:6px 8px}
+.krExtras .krChoices label{display:flex;align-items:center;min-height:36px;font-size:14px}
+.krExtras input[type=checkbox]{flex:none;margin:0 7px 0 0;width:17px;height:17px}
+form:has(.krModes) .formActions{z-index:2;margin-top:4px}
 </style>
 <header><div class="brand"><svg class="logo" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#3c422e"/><circle cx="22" cy="22" r="15" fill="none" stroke="#fbf6db" opacity=".6"/><path fill="#fceaca" d="M31 7 25 24 18 20Z"/><path fill="#d1e030" d="M13 37 25 24 18 20Z"/><circle cx="22" cy="22" r="2" fill="#3c422e"/></svg>Compass<i></i><small>2027POS</small></div></header>
 <div id="warning" style="position:relative;z-index:3"></div><main></main><button id="appInfo" onclick="showStatus()">准备离线缓存…</button><div role="status" id="noticeBar"></div><nav></nav><dialog><div id="box"></div></dialog>
@@ -464,17 +518,25 @@ function associate(id){
  const projects=PS().sort((x,y)=>Number(y.links.includes(id))-Number(x.links.includes(id)))
  const projectRows=projects.map(p=>`<label><input type="checkbox" name="projects" value="${p.i}" ${p.links.includes(id)?'checked':''}>${esc(p.name)} <small>${p.group}</small></label>`).join('')
  const habits=db.habits.map((h,i)=>`<div class="habitRow"><label><input name="habits" type="checkbox" value="${i}" ${chosen.has(h.id)?'checked':''}>${esc(h.name)} · ${esc(h.freq)}</label><button type="button" class="link" onclick="this.parentNode.nextElementSibling.hidden=!this.parentNode.nextElementSibling.hidden">编辑</button></div><div hidden>${field('name'+i,'习惯名称',h.name,'text',false)}${field('freq'+i,'频率',h.freq,'text',false)}<small>修改会同步到引用这个习惯的所有 KR。</small>${deleteButton('习惯','removeHabit('+i+')')}</div>`).join('')
- modal(krLabel(b+1)+' · 关联项目或习惯',`
- <p>${esc(db.goals[a][5][b])}</p>
- ${ongoing?`<h3>Routine 习惯</h3><div id="routineRows" style="max-height:32vh;overflow:auto;overflow-wrap:anywhere">${routinePicker(id,directory,selected)}</div>
+ modal(krLabel(b+1)+' · 管理关联',`
+ <p class="linkGoal">${esc(db.goals[a][5][b])}</p>
+ <div class="linkTabs" role="group" aria-label="已选关联">
+ <button type="button" id="pickProjects" aria-controls="projectPanel">项目 <b id="projectCount"></b></button>
+ <button type="button" id="pickHabits" aria-controls="habitPanel">习惯 <b id="habitCount"></b></button>
+ </div>
+ <div class="linkPanel" id="projectPanel">
+ <input type="search" id="findProject" placeholder="搜索项目名称或分类" aria-label="搜索项目名称或分类">
+ <div class="assocProjects">${projectRows}</div>
+ <p id="noProject" hidden>${projects.length?'没有匹配的项目。':'请先到 Projects 添加项目。'}</p></div>
+ <div class="linkPanel" id="habitPanel">
+ ${ongoing?`<h3>Routine 习惯</h3><div id="routineRows" style="overflow-wrap:anywhere">${routinePicker(id,directory,selected)}</div>
  <button type="button" class="link" onclick="this.nextElementSibling.click()">导入 Routine 习惯清单</button><input hidden style="display:none" type="file" accept=".json,application/json" id="routineFile">
  <small id="routineHint">可多选，打卡在 Routine 中记录。</small>`:''}
- <details class="assocProjects"><summary>项目 · 已选 <span id="projectCount">${projects.filter(p=>p.links.includes(id)).length}</span></summary>
- <div>${projectRows||'暂无项目'}</div></details>
  <h3>Compass 本地习惯</h3>${habits}
  <details id="addHabit"><summary>＋ 新建并关联习惯</summary>
  ${field('newName','习惯名称','','text',false)}${field('newFreq','频率，例如每周 3 次','','text',false)}</details>
- <small>取消勾选即可解除关联。习惯不计入 KR 进度。</small>
+ </div>
+ <p class="linkHelp">可多选，取消勾选即可解除关联。习惯不计入 KR 进度。</p>
  <div role="alert" id="assocError"></div>`,(x,data)=>{
   const picks=data.getAll('habits')
   const updated=db.habits.map((h,i)=>({...h,name:x['name'+i].trim(),freq:x['freq'+i].trim()}))
@@ -484,6 +546,8 @@ function associate(id){
   }
   const names=updated.map(h=>h.name.toLowerCase())
   if(updated.some(h=>!h.name||!h.freq)||new Set(names).size!==names.length){
+   showHabits(true)
+   if(x.newName.trim()||x.newFreq.trim())$('#addHabit').open=true
    $('#assocError').textContent='请填全习惯名称和频率，并避免名称重复。';return false
   }
   const checked=new Set(data.getAll('projects'))
@@ -507,11 +571,38 @@ function associate(id){
    const keep=new Set(picked(new FormData(input.form)).map(h=>h.id))
    directory=next;imported=true
    $('#routineRows').innerHTML=routinePicker(id,directory,keep)
+   updateCounts()
    $('#routineHint').textContent='已读取 '+directory.length+' 项，保存关联后生效。'
   }catch{if(input.isConnected)$('#routineHint').textContent='无法读取，请选择 Routine 导出的习惯清单。'}
   input.value=''
  }
- $('.assocProjects').onchange=()=>$('#projectCount').textContent=document.querySelectorAll('input[name=projects]:checked').length
+ const showHabits=on=>{
+  $('#habitPanel').hidden=!on
+  $('#projectPanel').hidden=on
+  $('#pickProjects').setAttribute('aria-pressed',String(!on))
+  $('#pickHabits').setAttribute('aria-pressed',String(on))
+ }
+ const updateCounts=()=>{
+  const form=$('#box form')
+  $('#projectCount').textContent=form.querySelectorAll('[name=projects]:checked').length
+  $('#habitCount').textContent=form.querySelectorAll('[name=habits]:checked,[name=routine]:checked').length+Number(!!(form.elements.newName.value.trim()&&form.elements.newFreq.value.trim()))
+ }
+ $('#pickProjects').onclick=()=>showHabits(false)
+ $('#pickHabits').onclick=()=>showHabits(true)
+ $('#box form').oninput=updateCounts
+ $('#findProject').oninput=e=>{
+  const term=e.target.value.trim().toLowerCase()
+  let visible=0
+  for(const row of document.querySelectorAll('.assocProjects label')){
+   row.hidden=!row.textContent.toLowerCase().includes(term)
+   if(!row.hidden)visible++
+  }
+  $('#noProject').hidden=visible>0
+ }
+ $('#findProject').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()}
+ $('#noProject').hidden=projects.length>0
+ showHabits(ongoing||(!projects.some(p=>p.links.includes(id))&&chosen.size>0))
+ updateCounts()
 }
 window.addEventListener('storage',e=>{
  if(e.key==='routine.habits.v1'&&!dlg.open&&document.querySelector('.krBody'))render()
@@ -523,6 +614,19 @@ function foldKR(button,id){
  else openKRs.delete(id)
  button.setAttribute('aria-expanded',String(open))
  $('#details'+id).hidden=!open
+}
+function krNotes(i,j){
+ const id=code(i,j),notes=db.krMeta[id].notes||''
+ return `<div class="krNotes"><button type="button" onclick="editKRNotes(${i},${j})">备注 · Notes<span>${notes?'编辑备注':'＋ 添加备注'}</span></button>${notes?'<p>'+esc(notes)+'</p>':''}</div>`
+}
+function editKRNotes(i,j){
+ const meta=db.krMeta[code(i,j)]
+ modal(krLabel(j+1)+' · 备注', '<p>'+esc(db.goals[i][5][j])+'</p><label>备注 · Notes<textarea id="krNoteText" name="notes" placeholder="记录进展、遇到的问题或下一步想法…">'+esc(meta.notes||'')+'</textarea></label>'+(meta.notes?'<small>清空内容并保存即可删除备注。</small>':''),x=>{
+  const notes=x.notes.trim()
+  if(notes)meta.notes=notes
+  else delete meta.notes
+ })
+ $('#krNoteText').focus()
 }
 function goalList(){
  if(!db.goals.length)return '<p class="empty">请先在 Vision 中添加人生领域。</p>'
@@ -538,11 +642,12 @@ function goalList(){
   </button>
   <div class="krBody" id="details${id}" ${open?'':'hidden'}>
    ${plain?'':counter(id)}
+   ${krNotes(i,j)}
    <div class="krFooter">
     ${plain?'':associationSummary(id,n)}
     <div class="krTools">
-     ${editAction('kr('+i+','+j+')')}
      ${plain?'':`<button onclick="associate('${id}')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M10 13a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-2 2M14 11a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l2-2M8 16l8-8"/></svg>${db.krMeta[id].target===0?'关联习惯':'关联'}</button>`}
+     ${editAction('kr('+i+','+j+')')}
     </div>
    </div>
   </div></article>`
@@ -629,6 +734,17 @@ function modal(name,body,fn,button='保存'){
  const form=$('form')
  if(form.elements.tracking){
   syncCount(form)
+  const summarize=()=>{
+   const info=new FormData(form)
+   const labels=[...info.getAll('categories'),info.get('customTags').trim()]
+   for(const [key,label] of [['priority','优先级'],['importance','重要性']]){
+    const value=info.get(key)
+    if(value&&value!=='未设置')labels.push(label+' '+value)
+   }
+   form.querySelector('.krExtras summary small').textContent=labels.filter(Boolean).join(' · ')
+  }
+  form.querySelector('.krExtras').addEventListener('input',summarize)
+  summarize()
   if(form.elements.goal)form.elements.goal.onchange=e=>{
    $('.krChoices').innerHTML='<legend>分类（可多选）</legend>'+categoryFields(Number(e.target.value),[...new FormData(form).getAll('categories')])
   }
@@ -722,19 +838,22 @@ function syncCount(form){
  target.disabled=target.parentElement.hidden=plain||ongoing
  done.disabled=done.parentElement.hidden=plain||ongoing
  form.querySelector('.countInputs').hidden=plain||ongoing
+ const ratio=Number(target.value)>0?Math.max(0,Math.min(100,Number(done.value)/Number(target.value)*100)):0
+ form.querySelector('.krPreview progress').value=ratio
+ form.querySelector('.krPreview b').textContent=Number(target.value)>0&&done.value!==''&&Number(done.value)<=Number(target.value)&&Number(done.value)>=0?Math.round(ratio)+'%':'—'
  done.max=ongoing?999999:target.value
  done.setCustomValidity(!plain&&done.validity.rangeOverflow?'已完成数量不能超过目标数量，请调整后再保存。':'')
  form.querySelector('.countHint').textContent=plain?'记录方向和标签，暂不量化进度。切换方式后仍保留已有进度和关联。':ongoing?'保存后可关联 Routine 习惯，打卡在 Routine 中记录。':Number(target.value)===1?'目标为 1，直接勾选完成。':'用加减按钮记录进度。'
 }
 function countFields(m){
  const t=m?.target??1
- return `<label>推进方式<select name="tracking" onchange="syncCount(this.form)">
- <option value="plain" ${m?.plain?'selected':''}>持续推进</option>
- <option value="target" ${!m?.plain&&t?'selected':''}>量化达成</option>
- <option value="ongoing" ${!m?.plain&&!t?'selected':''}>习惯养成</option>
- </select></label>
+ const mode=m?.plain?'plain':t?'target':'ongoing'
+ const options=[['plain','持续推进'],['target','量化达成'],['ongoing','习惯养成']]
+ const buttons=options.map(([value,label])=>'<label><input type="radio" name="tracking" value="'+value+'" '+(mode===value?'checked':'')+' onchange="syncCount(this.form)"><span>'+label+'</span></label>').join('')
+ return `<fieldset class="krModes"><legend>推进方式</legend><div>${buttons}</div></fieldset>
  <div class="countInputs"><div class="ratings"><label>目标数量<input name="target" type="number" inputmode="numeric" min="1" max="999999" step="1" required value="${t||Math.max(1,m?.count||0)}" oninput="syncCount(this.form)"></label>
  <label>已完成数量<input name="completed" type="number" inputmode="numeric" min="0" step="1" required value="${m?.count||0}" oninput="syncCount(this.form)"></label></div>
+ <div class="krPreview"><progress aria-label="完成比例" max="100" value="0"></progress><b></b></div>
  ${m?.legacy?'<small>原百分比暂按 100 份保留。</small>':''}</div>
  <small class="countHint"></small>`
 }
@@ -743,7 +862,7 @@ function categoryFields(i,chosen=[]){
  return [...options].map(t=>'<label><input type="checkbox" name="categories" value="'+esc(t)+'" '+(chosen.includes(t)?'checked':'')+'>'+esc(t)+'</label>').join('')
 }
 function krFields(meta={},i=selectedGoal){
- return '<fieldset class="krChoices"><legend>分类（可多选）</legend>'+categoryFields(i,meta.tags)+'</fieldset><input aria-label="自定义分类" name="customTags" placeholder="＋ 自定义分类，用逗号分隔"><div class="ratings">'+select('priority','优先级',krLevels,meta.priority)+select('importance','重要性',krLevels,meta.importance)+'</div>'
+ return '<details class="krExtras"><summary>分类、优先级与重要性<small></small></summary><fieldset class="krChoices"><legend>分类（可多选）</legend>'+categoryFields(i,meta.tags)+'</fieldset><input aria-label="自定义分类" name="customTags" placeholder="＋ 自定义分类，用逗号分隔"><div class="ratings">'+select('priority','优先级',krLevels,meta.priority)+select('importance','重要性',krLevels,meta.importance)+'</div></details>'
 }
 function badges(id){
  const meta=db.krMeta[id]||{},colors=['#bbd9fa','#d1e030','#afe1c4','#d8cbf5']
@@ -767,7 +886,7 @@ function areaPicker(i){
  return '<label>所属领域<select name="goal">'+db.areas.map(([name],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label>'
 }
 function newKR(){
- modal('添加关键结果',areaPicker(selectedGoal)+field('k','关键结果与衡量标准','','area')+countFields()+krFields(),(x,data)=>{
+ modal('添加关键结果',field('k','关键结果与衡量标准','','area')+areaPicker(selectedGoal)+countFields()+krFields(),(x,data)=>{
   selectedGoal=Number(x.goal)
   const j=db.goals[selectedGoal][5].push(x.k)-1
   recordMeta(code(selectedGoal,j),x,data);page=2
@@ -775,7 +894,7 @@ function newKR(){
 }
 function kr(i,j){
  const g=db.goals[i],id=code(i,j)
- modal('编辑 '+krLabel(j+1)+' · '+esc(g[0]),areaPicker(i)+field('k','关键结果与衡量标准',g[5][j],'area')+countFields(db.krMeta[id])+krFields(db.krMeta[id],i)+deleteButton('关键结果','removeGoalItem('+i+','+j+')'),(x,data)=>{
+ modal('编辑 '+krLabel(j+1),field('k','关键结果与衡量标准',g[5][j],'area')+areaPicker(i)+countFields(db.krMeta[id])+krFields(db.krMeta[id],i)+deleteButton('关键结果','removeGoalItem('+i+','+j+')'),(x,data)=>{
   g[5][j]=x.k;recordMeta(id,x,data)
   selectedGoal=Number(x.goal)
   if(selectedGoal!==i){
