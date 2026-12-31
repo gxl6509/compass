@@ -1,5 +1,5 @@
 // The packager stamps a fresh revision when the app shell changes.
-const revision='3ab7bd96e47f'
+const revision='26906d622a53'
 const prefix='compass:'+self.registration.scope+':'
 const version=prefix+revision
 const files=['./','manifest.webmanifest','icon180.png','icon192.png','icon512.png']
